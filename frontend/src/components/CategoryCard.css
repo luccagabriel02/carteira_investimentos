@@ -1,0 +1,131 @@
+.category-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s;
+}
+
+.category-header:hover {
+  background-color: var(--bg-secondary);
+}
+
+.category-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 140px;
+}
+
+.category-badge {
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  border-radius: 12px;
+}
+
+.category-count {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.category-totals {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+}
+
+.category-total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.total-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.total-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.category-total.positive .total-value {
+  color: var(--accent-green);
+}
+
+.category-total.negative .total-value {
+  color: var(--accent-red);
+}
+
+.category-toggle {
+  padding: 4px;
+  color: var(--text-secondary);
+}
+
+.toggle-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s;
+}
+
+.toggle-icon.expanded {
+  transform: rotate(180deg);
+}
+
+.category-body {
+  padding: 0 20px 16px;
+}
+
+.category-empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .category-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .category-totals {
+    gap: 16px;
+    width: 100%;
+  }
+
+  .category-total {
+    min-width: 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  .category-header {
+    padding: 12px 16px;
+  }
+
+  .category-totals {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .category-body {
+    padding: 0 16px 12px;
+  }
+}

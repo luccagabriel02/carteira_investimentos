@@ -1,0 +1,128 @@
+.asset-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 2fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.asset-row:last-child {
+  border-bottom: none;
+}
+
+.asset-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.asset-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.asset-ticker {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.asset-name {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.asset-quantity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.asset-prices,
+.asset-values {
+  display: flex;
+  gap: 16px;
+}
+
+.asset-price,
+.asset-value {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 80px;
+}
+
+.asset-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.asset-row .mono {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.asset-value.positive .mono {
+  color: var(--accent-green);
+}
+
+.asset-value.negative .mono {
+  color: var(--accent-red);
+}
+
+.asset-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.asset-action-btn {
+  padding: 8px;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all 0.15s;
+}
+
+.asset-action-btn:hover {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.asset-action-btn.danger:hover {
+  background-color: rgba(207, 34, 46, 0.1);
+  color: var(--accent-red);
+}
+
+@media (max-width: 900px) {
+  .asset-row {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .asset-prices {
+    display: none;
+  }
+
+  .asset-values {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+}
+
+@media (max-width: 600px) {
+  .asset-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .asset-values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
