@@ -79,27 +79,39 @@ export const useAssets = (): UseAssetsReturn => {
     };
   }, []);
 
+  const sortAssetsByCurrentBalance = useCallback((assetsList: AssetWithCalculations[]): AssetWithCalculations[] => {
+    return [...assetsList].sort((a, b) => {
+      if (a.category !== b.category) {
+        const categoryOrder = ['stocks', 'fiis', 'fixed_income', 'crypto'];
+        return categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category);
+      }
+      return b.currentBalance - a.currentBalance;
+    });
+  }, []);
+
   const fetchAssets = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
       const data = await assetsApi.getAll();
-      setAssets(data);
-      setSummary(calculateSummary(data));
+      const sorted = sortAssetsByCurrentBalance(data);
+      setAssets(sorted);
+      setSummary(calculateSummary(sorted));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro ao buscar ativos');
     } finally {
       setLoading(false);
     }
-  }, [calculateSummary]);
+  }, [calculateSummary, sortAssetsByCurrentBalance]);
 
   const refreshQuotes = useCallback(async () => {
     try {
       setRefreshing(true);
       setRefreshError(null);
       const { assets: updatedAssets, errors } = await assetsApi.refreshQuotes();
-      setAssets(updatedAssets);
-      setSummary(calculateSummary(updatedAssets));
+      const sorted = sortAssetsByCurrentBalance(updatedAssets);
+      setAssets(sorted);
+      setSummary(calculateSummary(sorted));
       if (Object.keys(errors).length > 0) {
         const errorList = Object.entries(errors)
           .map(([ticker, msg]) => `${ticker}: ${msg}`)
@@ -111,7 +123,7 @@ export const useAssets = (): UseAssetsReturn => {
     } finally {
       setRefreshing(false);
     }
-  }, [calculateSummary]);
+  }, [calculateSummary, sortAssetsByCurrentBalance]);
 
   const createAsset = useCallback(async (data: CreateAssetDTO): Promise<AssetWithCalculations> => {
     const asset = await assetsApi.create(data);
